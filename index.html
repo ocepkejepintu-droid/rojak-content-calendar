@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rojak launch calendar 2027</title>
@@ -84,6 +85,7 @@ dialog::backdrop{background:rgba(20,24,31,.6)}
 .cols video.land,video.land{aspect-ratio:16/9;width:100%;border-radius:14px;background:#000}
 #shelf .thumbs.one>*{aspect-ratio:4/5}
 #shelf .day{min-height:0}
+.todo{aspect-ratio:3/1;border:1px dashed var(--mute);border-radius:6px;display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center;padding:4px}
 .noreel{aspect-ratio:9/16;border:1px dashed var(--mute);border-radius:14px;display:grid;place-items:center;color:var(--mute);text-align:center;padding:16px}
 h3{font-size:13px;margin:0 0 6px;font-family:var(--mono);font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .post{margin-bottom:16px;min-width:0}
@@ -113,7 +115,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px;max-width:75ch}
 </div>
 <div class="legend" id="legend"></div>
 <h2 style="font-size:24px;font-weight:800;margin:26px 0 4px">This week: follower sprint, 16 to 21 December</h2>
-<p style="margin:0 0 12px;color:var(--mute);max-width:70ch">Three office-humour posts a day at 8:00 am, 12:30 pm and 9:00 pm, plus one pilot reel at 7:00 pm from Thursday to Sunday. No product pitch: these are made to be shared and followed.</p>
+<p style="margin:0 0 12px;color:var(--mute);max-width:70ch">One carousel and one pilot reel a day, both in the same look. 16 December shows what went out. The single head cards stop after that day; the carousels for 18 to 21 December are still to make. No product pitch: these are made to be shared and followed.</p>
 <div class="grid g6" id="sprint"></div>
 <h2 style="font-size:24px;font-weight:800;margin:0 0 12px">Launch calendar</h2>
 <div class="dow mono"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
@@ -124,7 +126,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px;max-width:75ch}
 <footer>
   Every call to action is Request early access at rojak.io. Value posts carry it on the last slide only; promo posts lead with it.
   Reels here are small preview copies. Music status comes from the clearance audit of 16 Dec 2026: tracks were identified from the build code, not by listening.
-  The Saturday single posts and the Sunday extra reels are proposed slots on top of the nine pack posts a week. The sprint row uses 18 new single posts and four pilot reels; captions are in the 10-sprint folder.
+  The Saturday single posts and the Sunday extra reels are proposed slots on top of the nine pack posts a week. The sprint row pairs each pilot reel with a carousel in the reel's look.
 </footer>
 </div>
 <dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
@@ -163,7 +165,8 @@ const EXTRA=[
 const EXTRA2=[
 ["2026-12-25","r4","Glass teaser","Product education","Candidates","The teaser one week before launch, in the glass look.","","Digital Clouds (Mixkit): cleared with conditions (no remix)."],
 ["2027-01-01","r3","New Year film","Career development","Candidates","New year. Same desk. This year, you get to choose. Four resolutions, the whole film in one 3D space, then: This year, find where you belong. Ends on Happy New Year, from all of us at Rojak. No button in the film; the caption carries Request early access.","The New Year cut of the You got the job film, draft 3 (whole film in 3D depth). Waiting for the owner to approve it.","Digital Clouds (Mixkit), a later section than the 25 Dec teaser: cleared with conditions (no remix)."]];
-const SPRINT=[["2026-12-16",[1,2,3]],["2026-12-17",[4,5,6],"p1","Corporate translator, ep 1","Three boss messages translated. Ends on: comment what your boss says, we translate it in ep 2."],["2026-12-18",[7,8,9],"p2","Green flag, red flag: job ad","Four lines from a job ad, stamped green or red. Ends on: worst red flag in a job ad? Comment yours."],["2026-12-19",[10,11,12],"p3","Say this, not that: interview","Three interview questions, the weak answer and the better one. Ends on: which question scares you most?"],["2026-12-20",[13,14,15],"p4","This or that: work style","Four quick either-or picks. Ends on: which four are you? Comment your picks."],["2026-12-21",[16,17,18]]];
+const SPX={"2026-12-16":{posted:["3:17 pm","5:30 pm"],rt:"4:00 pm",music:"Mixkit Digital Clouds, cleared for commercial social and ads."},"2026-12-17":{car:["tc",7,"Corporate translator carousel","One Friday of boss messages, each one translated on the next slide. Ends on: what does your boss say? Comment it, we\u2019ll translate."]}};
+const SPRINT=[["2026-12-16",[1,2],"feel","The feel","Four heads, four team moods: fast, creative, calm, curious. The caption asks which one is yours."],["2026-12-17",[],"p1","Corporate translator, ep 1","Three boss messages translated. Ends on: comment what your boss says, we translate it in ep 2."],["2026-12-18",[],"p2","Green flag, red flag: job ad","Four lines from a job ad, stamped green or red. Ends on: worst red flag in a job ad? Comment yours."],["2026-12-19",[],"p3","Say this, not that: interview","Three interview questions, the weak answer and the better one. Ends on: which question scares you most?"],["2026-12-20",[],"p4","This or that: work style","Four quick either-or picks. Ends on: which four are you? Comment your picks."],["2026-12-21",[]]];
 const ST18=["\u201cLet\u2019s circle back in January.\u201d","Payday lunch: cai png or cafe?","Colleague: \u201cHi.\u201d Then typing\u2026 for 4 minutes.","8:30 am MRT. Third train\u2019s the charm.","Company D&D: go or siam?","\u201cNoted with thanks.\u201d","Friday 5 pm: \u201cJust one small thing.\u201d","Boss texts at 9 pm. Reply now or tomorrow?","Bonus in. Bonus out. Same week.","Secret Santa: useful gift or joke gift?","On leave. Laptop came along.","Inbox: 0 unread or 4,812 unread?","Sunday 9 pm. Already thinking about Monday 9 am.","Monday: WFH or office?","A whole year of work. \u201cMeets expectations.\u201d","Everyone\u2019s clearing leave. You\u2019re clearing their inbox.","Lunch: dabao or eat there?","\u201cCan or not?\u201d \u201cCan.\u201d (Cannot.)"];
 const SHELF=[
 ["p5","How Rojak works, ep 1","22 s","Fix first","Pilot. A product tour for LinkedIn after launch. Ends on \u201cJoin with your email\u201d, not Request early access, and the fit ring shows 79% then 82%."],
@@ -240,13 +243,19 @@ const ST={"Reserve":"ok","Hold":"ask","Fix first":"no"};
 document.getElementById("shelf").innerHTML=SHELF.map((s,i)=>`<button type="button" class="day" data-s="${i}"><div class="thumbs one"><img src="m/${s[0]}-p.jpg" alt="" loading="lazy"></div><div class="t">${esc(s[1])}</div><div class="li" style="border-color:var(--line)">${s[2]}</div><div class="tags"><span class="tag ${ST[s[3]]}">${s[3]}</span></div></button>`).join("");
 document.querySelectorAll("#shelf button").forEach(b=>b.addEventListener("click",()=>{const s=SHELF[b.dataset.s];sheet.innerHTML=`<div class="sh"><div><div class="mono">NOT ON THE CALENDAR · ${s[3].toUpperCase()}</div><h2 id="dt">${esc(s[1])}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div><div class="cols" style="margin-top:14px;${LAND.has(s[0])?"grid-template-columns:1fr":""}"><div style="max-width:${LAND.has(s[0])?640:260}px">${vid(s[0])}</div><div><div class="note ${ST[s[3]]}"><small class="mono">${s[3].toUpperCase()}</small><br>${s[4]}</div><p class="mono" style="color:var(--mute)">${s[2].toUpperCase()}</p></div></div>`;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal()}));
 const sprintTile=i=>sp("m/sprint.jpg",18,i-1,ST18[i-1]);
-const TIMES=["8:00 am","12:30 pm","9:00 pm"];
-document.getElementById("sprint").innerHTML=SPRINT.map((s,i)=>{const dt=new Date(s[0]+"T00:00:00Z");return `<button type="button" class="day" data-i="${i}"><div class="dn"><b>${dt.getUTCDate()}</b><span class="mono">${dt.toLocaleDateString("en-GB",{weekday:"short",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()}</span></div><div class="thumbs">${s[1].map(sprintTile).join("")}</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>3 humour posts</div>${s[2]?`<div class="thumbs one" style="margin-top:6px"><img src="m/${s[2]}-p.jpg" alt="" loading="lazy"></div><div class="t"><span class="dot" style="background:${PIL["Workplace experiences"]}"></span>${esc(s[3])}</div>`:""}<div class="tags"><span class="tag">Value</span>${s[2]?`<span class="tag ask">Reel: music to check</span>`:""}</div></button>`}).join("");
-document.querySelectorAll("#sprint button").forEach(b=>b.addEventListener("click",()=>{const s=SPRINT[b.dataset.i];
-  let h=`<div class="sh"><div><div class="mono">${fmt(s[0]).toUpperCase()} · FOLLOWER SPRINT</div><h2 id="dt">${s[2]?"3 humour posts and a reel":"3 humour posts"}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>
+document.getElementById("sprint").innerHTML=SPRINT.map((s,i)=>{const dt=new Date(s[0]+"T00:00:00Z"),o=SPX[s[0]]||{};
+  const top=o.car?`<div class="thumbs">${[0,1,2].map(j=>sp(`m/${o.car[0]}.jpg`,o.car[1],j,o.car[2])).join("")}</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>Carousel, ${o.car[1]} slides</div>`
+    :o.posted?`<div class="thumbs">${s[1].map(sprintTile).join("")}</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>${s[1].length} head cards</div>`
+    :`<div class="todo">Carousel to make</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>Carousel</div>`;
+  return `<button type="button" class="day" data-i="${i}"><div class="dn"><b>${dt.getUTCDate()}</b><span class="mono">${dt.toLocaleDateString("en-GB",{weekday:"short",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()}</span></div>${top}${s[2]?`<div class="thumbs one" style="margin-top:6px"><img src="m/${s[2]}-p.jpg" alt="" loading="lazy"></div><div class="t"><span class="dot" style="background:${PIL["Workplace experiences"]}"></span>${esc(s[3])}</div>`:""}<div class="tags"><span class="tag">Value</span>${o.posted?`<span class="tag ok">Posted</span>`:o.car?`<span class="tag ask">Carousel: to approve</span>`:`<span class="tag ask">Carousel: to make</span>`}${s[2]&&!o.posted?`<span class="tag ask">Reel: music to check</span>`:""}</div></button>`}).join("");
+document.querySelectorAll("#sprint button").forEach(b=>b.addEventListener("click",()=>{const s=SPRINT[b.dataset.i],o=SPX[s[0]]||{};
+  let h=`<div class="sh"><div><div class="mono">${fmt(s[0]).toUpperCase()} · FOLLOWER SPRINT</div><h2 id="dt">${o.posted?"Posted: 2 head cards and a reel":o.car?"A carousel and a reel":s[2]?"A carousel to make, and a reel":"A carousel to make"}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>
   <div class="meta"><div><small>Platform</small>Instagram</div><div><small>Pillar</small><span class="dot" style="background:${PIL.Interactive}"></span>Interactive and workplace experiences</div><div><small>Value or promo</small>Value</div><div><small>Call to action</small>None. A question in the caption.</div></div>`;
-  s[1].forEach((n,j)=>{h+=`<div class="post"><h3>${TIMES[j]} · Post ${pad(n)}</h3><p>${esc(ST18[n-1])}</p><div class="scr big">${sprintTile(n)}</div></div>`});
-  if(s[2])h+=`<div class="post"><h3>7:00 pm · Reel</h3><p>${esc(s[3])}</p><div class="cols"><div>${vid(s[2])}</div><div><p style="font-weight:400">${esc(s[4])}</p><div class="note ask"><small class="mono">MUSIC</small><br>Not checked yet: the track of this pilot is not recorded.</div></div></div></div>`;
+  if(o.posted){s[1].forEach((n,j)=>{h+=`<div class="post"><h3>${o.posted[j]} · Posted</h3><p>${esc(ST18[n-1])}</p><div class="scr big">${sprintTile(n)}</div></div>`});
+    h+=`<div class="note" style="margin-bottom:16px"><small class="mono">HEAD CARDS STOP HERE</small><br>The 9:00 pm card was held before it went out. From 17 December a carousel in the reel’s look replaces the single head cards.</div>`}
+  else if(o.car)h+=`<div class="post"><h3>Carousel · ${o.car[1]} slides</h3><p>${esc(o.car[2])}</p>${scr(Array.from({length:o.car[1]},(_,j)=>sp(`m/${o.car[0]}.jpg`,o.car[1],j,o.car[2]+", slide "+(j+1))))}<p style="font-weight:400;margin-top:8px">${esc(o.car[3])}</p><div class="note"><small class="mono">STATUS</small><br>Sample. Waiting for approval before the other days are made the same way.</div></div>`;
+  else h+=`<div class="post"><h3>Carousel</h3><div class="note"><small class="mono">TO MAKE</small><br>In the look of ${s[2]?"this day’s reel":"the pilot reels"}, once the Corporate translator sample is approved.</div></div>`;
+  if(s[2])h+=`<div class="post"><h3>${o.rt||"7:00 pm"} · Reel${o.posted?" · Posted":""}</h3><p>${esc(s[3])}</p><div class="cols"><div>${vid(s[2])}</div><div><p style="font-weight:400">${esc(s[4])}</p>${o.music?`<div class="note ok"><small class="mono">MUSIC</small><br>${o.music}</div>`:`<div class="note ask"><small class="mono">MUSIC</small><br>Not checked yet: the track of this pilot is not recorded.</div>`}</div></div></div>`;
   sheet.innerHTML=h;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal();sheet.scrollTop=0}));
 const scr=(arr)=>`<div class="scr" tabindex="0">${arr.join("")}</div>`;
 function openDay(iso){
