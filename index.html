@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rojak launch calendar 2027</title>
+<meta name="claude:search" content="A visual content calendar for Rojak's social launch, 25 December 2026 to 31 January 2027. Each day shows the posts planned for Instagram and LinkedIn with their pictures; opening a day plays the reel and shows both carousels, the pillar, value or promo tag, call to action and music clearance. A month grid on wide screens and a day list on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a planner wall. Weeks are rows, a day is a tile led by its picture; the detail sheet is the pack laid out as it posts. */
+:root{
+  color-scheme: light;
+  --paper:#f3f1ec; --tile:#ffffff; --ink:#14181f; --mute:#667080; --line:#dcd8cf;
+  --accent:#ff5a4d; --ok:#1f8a5b; --ask:#b97a00; --no:#c8322b;
+  --display:"Inter Tight",system-ui,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.4}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.stat{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:132px}
+.stat b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px}
+.stat.warn b{color:var(--no)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.chip{border:1px solid var(--line);background:var(--tile);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 18px;color:var(--mute);font-size:13px}
+.legend i,.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:6px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:30px}
+.day{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:8px;min-height:150px;display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0}
+button.day:hover{border-color:var(--ink)}
+.day.empty{background:transparent;border-style:dashed;opacity:.55}
+.day.out{visibility:hidden}
+.day.launch{border:2px solid var(--accent)}
+.dn{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.dn b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.dn span{color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.thumbs>*{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%;background:#e9e6df no-repeat}
+.thumbs.one{grid-template-columns:1fr}
+.thumbs.one>*{aspect-ratio:1}
+.t{font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 6px;background:#eeece6;white-space:nowrap}
+.tag.promo{background:var(--ink);color:#fff}
+.tag.ok{background:#dcf1e6;color:var(--ok)} .tag.ask{background:#fbeccb;color:#7a5200} .tag.no{background:#fbdcd9;color:var(--no)}
+.li{border-left:3px solid #0a66c2;padding-left:6px;font-size:12px;color:var(--mute)}
+.li b{color:var(--ink);font-weight:600}
+.hide{display:none!important}
+@media (max-width:820px){
+  .dow{display:none}
+  .grid{grid-template-columns:1fr}
+  .day.empty,.day.out{display:none}
+  .day{min-height:0}
+  .thumbs{max-width:420px}
+  .wk{font-weight:700;margin:14px 0 2px;color:var(--mute)}
+}
+@media (min-width:821px){.wk{display:none}}
+/* sheet */
+dialog{border:0;padding:0;border-radius:18px;width:min(980px,calc(100vw - 20px));max-height:calc(100vh - 20px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(20,24,31,.6)}
+.sheet{padding:20px}
+.sh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sh h2{margin:2px 0 0;font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.x{border:1px solid var(--line);background:var(--tile);border-radius:999px;width:40px;height:40px;font-size:20px;flex:none}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:14px 0}
+.meta div{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.meta small{display:block;color:var(--mute);font-size:12px}
+.cols{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.cols video,.noreel{max-width:260px}}
+.cols video{width:100%;border-radius:14px;background:#000;aspect-ratio:9/16}
+.cols video.land,video.land{aspect-ratio:16/9;width:100%;border-radius:14px;background:#000}
+#shelf .thumbs.one>*{aspect-ratio:4/5}
+#shelf .day{min-height:0}
+.noreel{aspect-ratio:9/16;border:1px dashed var(--mute);border-radius:14px;display:grid;place-items:center;color:var(--mute);text-align:center;padding:16px}
+h3{font-size:13px;margin:0 0 6px;font-family:var(--mono);font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.post{margin-bottom:16px;min-width:0}
+.post p{margin:0 0 8px;font-weight:700}
+.scr{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.scr.big>*{width:min(420px,100%)}
+.scr>*{flex:none;width:min(240px,62vw);aspect-ratio:1;border-radius:10px;scroll-snap-align:start;background:#e9e6df no-repeat}
+.note{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--ask);border-radius:10px;padding:10px 12px;margin-top:6px}
+.note.no{border-left-color:var(--no)} .note.ok{border-left-color:var(--ok)}
+footer{margin-top:28px;color:var(--mute);font-size:13px;max-width:75ch}
+@media (prefers-reduced-motion:no-preference){.scr{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="mono">ROJAK · ALPHA LAUNCH 1 JAN 2027 · DRAFT V2</div>
+  <h1>Launch content calendar</h1>
+  <p>Follower sprint 16 to 21 December, then 25 December 2026 to 31 January 2027. Tap a day to play its reel and swipe through both carousels.</p>
+</header>
+<div class="stats" id="stats"></div>
+<div class="bar" role="group" aria-label="Filter by platform">
+  <button class="chip" data-f="all" aria-pressed="true">All posts</button>
+  <button class="chip" data-f="ig" aria-pressed="false">Instagram</button>
+  <button class="chip" data-f="li" aria-pressed="false">LinkedIn</button>
+  <button class="chip" data-f="block" aria-pressed="false">Music not cleared</button>
+</div>
+<div class="legend" id="legend"></div>
+<h2 style="font-size:24px;font-weight:800;margin:26px 0 4px">This week: follower sprint, 16 to 21 December</h2>
+<p style="margin:0 0 12px;color:var(--mute);max-width:70ch">Three office-humour posts a day at 8:00 am, 12:30 pm and 9:00 pm, plus one pilot reel at 7:00 pm from Thursday to Sunday. No product pitch: these are made to be shared and followed.</p>
+<div class="grid g6" id="sprint"></div>
+<h2 style="font-size:24px;font-weight:800;margin:0 0 12px">Launch calendar</h2>
+<div class="dow mono"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+<div class="grid" id="grid"></div>
+<h2 style="font-size:24px;font-weight:800;margin:34px 0 4px">Launch Ready films not on the calendar</h2>
+<p style="margin:0 0 12px;color:var(--mute);max-width:70ch">From the Launch Ready folder. Almost all of these sell culture fit, the pillar the calendar is meant to lean on less, so they wait. Reserve means ready for February; Fix first and Hold say what stands in the way.</p>
+<div class="grid" id="shelf" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+<footer>
+  Every call to action is Request early access at rojak.io. Value posts carry it on the last slide only; promo posts lead with it.
+  Reels here are small preview copies. Music status comes from the clearance audit of 16 Dec 2026: tracks were identified from the build code, not by listening.
+  The Saturday single posts and the Sunday extra reels are proposed slots on top of the nine pack posts a week. The sprint row uses 18 new single posts and four pilot reels; captions are in the 10-sprint folder.
+</footer>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
+<script>
+const PIL={ "Workplace experiences":"#f2a33a","Career development":"#7c6ad6","Product education":"#ff5a4d","Workplace culture and preferences":"#2f9e8f","Job discovery":"#2f7de1","Professional networking":"#c05aa8","Interactive":"#8a9a2b" };
+const U=["no","Not cleared: no proof where the track came from"],E=["ask","To confirm: the Epidemic plan must cover company accounts and boosts"],M=["ok","Cleared with conditions (Mixkit licence, no remix)"],Q=["ask","Unknown: the track is not recorded"];
+// k = media key, d = ISO date
+const PACKS=[
+["2026-12-25","d1225","After work","Workplace experiences","Employer branding","Value","Do you have a life after 6 pm?","After work reel","Employers: After work","afro house 'politician'",U,"Public holiday: light and relatable."],
+["2026-12-28","d1228","Year 3, still level 1?","Career development","Recruitment","Value","5 questions to ask yourself before the 2027 job hunt","Level up","5 things candidates will ask you in 2027","afro house 'politician'",U,""],
+["2027-01-27","d1230","Commute","Workplace experiences","Employer branding","Value","Is it worth the commute?","Commute reel","Employers: Commute","aurec jazz house",U,""],
+["2027-01-01","d0101","Launch: the motion film","Product education","Employer branding","Promo","Launch carousel for candidates","Motion launch film v10","Launch carousel for employers","aurec jazz house",U,"Alpha launch day. Only features live in alpha."],
+["2027-01-04","d0104","First day","Workplace experiences","Employer branding","Value","Remember your first day?","First day reel","Employers: First day","Epidemic: Djembe",E,"First working Monday of the year."],
+["2027-01-06","d0106","The salary question","Career development","Recruitment","Value","Never ask about pay first. (myth)","","Hiding the number does not save you time.","",null,"Reel still to make."],
+["2027-01-08","d0108","Worth the OT?","Workplace experiences","People management","Value","Same job, same 6pm. Two very different evenings.","Worth the OT?","Your hours policy is what happens at 6:05.","Mixkit: Young Trizzy",M,""],
+["2027-01-11","d0111","Grow","Workplace culture and preferences","Employer branding","Value","Grow carousel for candidates","Grow reel","Grow carousel for employers","sunset house grooves",U,""],
+["2027-01-13","d0113","The scroll","Job discovery","Company visibility","Value","Scroll, tap, apply, repeat. Same jobs tomorrow.","The scroll","Plenty of applicants. None who chose you.","not recorded",Q,""],
+["2027-01-15","d0115","Kopi table","Workplace experiences","Employer branding","Value","Who do you eat lunch with?","Kopi table reel","Employers: Kopi table","Epidemic: Set for Life",E,""],
+["2027-01-18","d0118","Networking","Professional networking","Company visibility","Value","Does networking need a name tag?","","Is your best hire at the mixer?","",null,"Reel still to make."],
+["2027-01-20","d0120","Desk","Workplace culture and preferences","Employer branding","Value","Do you like where you sit?","Desk reel","Employers: Desk","sunset house grooves",U,""],
+["2027-01-22","d0122","Ghosted","Job discovery","Recruitment","Value","You applied. Nobody wrote back.","Ghosted","The silence is on your side too.","not recorded",Q,""],
+["2027-01-25","d0125","How Rojak works","Product education","Employer branding","Promo","Month three is too late.","Candidates glass teaser","Say how you work. Let your team answer.","Mixkit: Young Trizzy",M,"Shows only what exists in alpha."],
+["2026-12-30","d0127","A work day in Singapore","Workplace experiences","Employer branding","Value","One ordinary Tuesday.","A work day in Singapore","Your careers page skips the Tuesday.","aurec jazz house",U,"Last post before launch day. The reel's end card is awaiting approval."],
+["2027-01-29","d0129","Home","Workplace experiences","Employer branding","Value","Does work follow you home?","Home reel","Employers: Home","Mixkit: Uncontrollable",M,""]
+];
+const SINGLES=[["2026-12-26",1,"“Quick call” at 5:58 pm.","Relatable"],["2027-01-02",2,"Kopi or inbox?","Poll"],["2027-01-09",3,"“Take it offline”","Relatable"],["2027-01-16",4,"Jacket at your desk?","Poll"],["2027-01-23",5,"The polite email line","Relatable"],["2027-01-30",6,"Camera on or camera off?","Poll"]];
+const LI=[["2026-12-25","Product education","Promo","Video","A teaser for companies: show how your team works","f18","Employers glass teaser, the companies twin of the Instagram teaser posted the same day. Ends on Find your people, rojak.io; the caption carries Request early access."],["2026-12-29","Recruitment insights","Value","Video","Green flag, red flag: job ad edition","p2","Pilot reel, also on Instagram on 18 Dec. Ends on a comment prompt. The job title on the card sits at the very top edge. Music not checked yet."],["2026-12-31","Recruitment insights","Value","Document carousel","What candidates will ask employers in 2027"],["2027-01-01","Product education","Promo","Video","Rojak is in alpha: what it is and who it is for (launch film)","f20","Meet film, 30 s landscape cut. The only Meet cut that ends on Request early access. It leans on the 67% culture-fit number."],["2027-01-05","Professional development","Value","Video","Say this, not that: interview edition","p3","Pilot reel, also on Instagram on 19 Dec. It covers the salary question; the answer shows $X to $Y and would read better with a real range. Music not checked yet."],["2027-01-07","Recruitment insights","Value","Text post","Should the pay range be in the job ad? What it changes"],["2027-01-12","Employer branding","Value","Document carousel","What makes a company page worth reading"],["2027-01-14","Recruitment insights","Value","Document carousel","Rewrite your job ad: before and after"],["2027-01-19","Professional networking","Value","Text post","Networking without the small talk: the kopi method"],["2027-01-21","People management","Value","Text post","Reply to every candidate: a 3-line template and why it pays"],["2027-01-26","Product education","Promo","Video demo","Company in 20 seconds: what a company page shows (pilot film, once its end text says Request early access)"],["2027-01-28","People management","Value","Poll","When is your team at its best? Morning, after lunch, late"]];
+const N7=new Set(["d1228","d0106","d0108","d0113","d0118","d0122","d0125","d0127"]), NOREEL=new Set(["d0106","d0118"]);
+const EXTRA=[
+["2026-12-27","f10","Keyhole","Workplace experiences","Candidates","From outside you only get a glimpse of a company. See how companies really work.","Teaser before launch week. No call to action on screen: the caption carries Request early access."],
+["2027-01-03","f08","Horizon: candidates","Job discovery","Candidates","Every workplace is its own world. A job ad won't tell you what it's like.","First Sunday after launch. The logo flickers in the last second (loop glitch) and needs a fix."],
+["2027-01-10","f07","Eyes","Workplace experiences","Candidates","Every job ad says great culture. Look closer and hear it from the people who work there.","Matches a live feature: employees' answers beside company claims."],
+["2027-01-17","f06","Employer Inside","Employer branding","Employers","Companies look alike from outside. Take candidates inside.","One word spills past its tile for a moment mid-animation."],
+["2027-01-24","f01","Chair","Workplace culture and preferences","Candidates","You'll spend 2,000 hours a year in that seat. Make sure it fits.",""],
+["2027-01-31","f04","Employer Tile","Employer branding","Employers","Job ads all sound alike. Show how your company works and the right people will find you.","The word people touches the frame edge for a moment."]];
+const EXTRA2=[
+["2026-12-25","r4","Glass teaser","Product education","Candidates","The teaser one week before launch, in the glass look.","","Digital Clouds (Mixkit): cleared with conditions (no remix)."],
+["2027-01-01","r3","New Year film","Career development","Candidates","New year. Same desk. This year, you get to choose. Four resolutions, the whole film in one 3D space, then: This year, find where you belong. Ends on Happy New Year, from all of us at Rojak. No button in the film; the caption carries Request early access.","The New Year cut of the You got the job film, draft 3 (whole film in 3D depth). Waiting for the owner to approve it.","Digital Clouds (Mixkit), a later section than the 25 Dec teaser: cleared with conditions (no remix)."]];
+const SPRINT=[["2026-12-16",[1,2,3]],["2026-12-17",[4,5,6],"p1","Corporate translator, ep 1","Three boss messages translated. Ends on: comment what your boss says, we translate it in ep 2."],["2026-12-18",[7,8,9],"p2","Green flag, red flag: job ad","Four lines from a job ad, stamped green or red. Ends on: worst red flag in a job ad? Comment yours."],["2026-12-19",[10,11,12],"p3","Say this, not that: interview","Three interview questions, the weak answer and the better one. Ends on: which question scares you most?"],["2026-12-20",[13,14,15],"p4","This or that: work style","Four quick either-or picks. Ends on: which four are you? Comment your picks."],["2026-12-21",[16,17,18]]];
+const ST18=["\u201cLet\u2019s circle back in January.\u201d","Payday lunch: cai png or cafe?","Colleague: \u201cHi.\u201d Then typing\u2026 for 4 minutes.","8:30 am MRT. Third train\u2019s the charm.","Company D&D: go or siam?","\u201cNoted with thanks.\u201d","Friday 5 pm: \u201cJust one small thing.\u201d","Boss texts at 9 pm. Reply now or tomorrow?","Bonus in. Bonus out. Same week.","Secret Santa: useful gift or joke gift?","On leave. Laptop came along.","Inbox: 0 unread or 4,812 unread?","Sunday 9 pm. Already thinking about Monday 9 am.","Monday: WFH or office?","A whole year of work. \u201cMeets expectations.\u201d","Everyone\u2019s clearing leave. You\u2019re clearing their inbox.","Lunch: dabao or eat there?","\u201cCan or not?\u201d \u201cCan.\u201d (Cannot.)"];
+const SHELF=[
+["p5","How Rojak works, ep 1","22 s","Fix first","Pilot. A product tour for LinkedIn after launch. Ends on \u201cJoin with your email\u201d, not Request early access, and the fit ring shows 79% then 82%."],
+["p6","Company in 20 seconds","22 s","Fix first","Pilot, for employers on LinkedIn (26 Jan slot). Ends on \u201cCreate your company profile\u201d while sign-up is paused, and shows Example Co. placeholders."],
+["f03","Door","16 s","Reserve","Candidates. Ready to post; kept for February so culture posts stay under a quarter."],
+["f05","Employer Fit","21 s","Reserve","Employers. Says \u201cThat's culture fit\u201d, so it counts as a culture post."],
+["f09","Horizon: employers","22 s","Reserve","Twin of the 3 Jan film, for employers. Same logo flicker at the end."],
+["f26","Same rhythm","16 s","Reserve","\u201cHow do you work?\u201d Culture and preferences. No call to action on screen."],
+["f25","Same rhythm: four squares","16 s","Reserve","Follow-up to Same rhythm. Post after it, not beside it."],
+["f02","Clock","16 s","Hold","A newer cut with real moving clock hands is waiting for a verdict. Post that one."],
+["f22","Meet film, vertical","30 s","Fix first","Ends on \u201cFounding members get in first\u201d and \u201cYou're on the list\u201d, not Request early access."],
+["f27","Vertical v4","24 s","Fix first","Button says \u201cGet early access\u201d."],
+["f16","Crowd film","32 s, landscape","Fix first","Button says \u201cGet early access\u201d. A strong LinkedIn piece once fixed."],
+["f14","Beat film v7","29 s","Fix first","No call to action, small labels, built on the 67% culture-fit number."],
+["f19","Meet film, director's cut","65 s, landscape","Fix first","Editor selection handles are visible in the picture."],
+["f21","Meet film, full","83 s, landscape","Reserve","The long master. Better on the website or LinkedIn than in the launch month feed."],
+["f13","Rojak MCP","38 s","Hold","Shows Claude's name and logo and \u201cChatGPT coming next\u201d. Post only when the connector is live and the logo use is cleared."],
+["f24","One chat","38 s","Hold","Same as Rojak MCP: a job posted and an interview booked from one Claude chat."],
+["f11","Reel 3D","15 s","Hold","Preview quality (720p). The phone mock shows \u201cJoin as a job seeker\u201d."],
+["f12","Young Trizzy preview","24 s","Hold","Preview cut, 720p, no call to action."]];
+const LAND=new Set(["f16","f19","f20","f21"]);
+const pad=n=>String(n).padStart(2,"0"), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sp=(f,n,i,lab)=>`<div role="img" aria-label="${lab}" style="background-image:url(${f});background-size:${n*100}% 100%;background-position:${n>1?i/(n-1)*100:0}% 0"></div>`;
+const slides=(k,side)=>{const n=N7.has(k)?7:5;return Array.from({length:n},(_,i)=>sp(`m/${k}-${side}.jpg`,n,i,"Slide "+(i+1)))};
+const single=i=>sp("m/singles.jpg",8,i-1,"Post "+i);
+const byDate={};
+const get=d=>byDate[d]||(byDate[d]={});
+PACKS.forEach(p=>get(p[0]).pack=p); EXTRA.push(...EXTRA2); EXTRA.forEach(e=>get(e[0]).extra=e); SINGLES.forEach(s=>get(s[0]).single=s); LI.forEach(l=>get(l[0]).li=l);
+const fmt=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+
+// stats
+const igPosts=PACKS.length*3+SINGLES.length+EXTRA.length, promo=PACKS.filter(p=>p[5]=="Promo").length*3+LI.filter(l=>l[2]=="Promo").length+EXTRA.length, total=igPosts+LI.length;
+const reels=PACKS.filter(p=>p[10]), cleared=reels.filter(p=>p[10][0]=="ok").length;
+document.getElementById("stats").innerHTML=[
+ [total,"posts planned"],[igPosts,"on Instagram"],[LI.length,"on LinkedIn, "+LI.filter(l=>!l[5]).length+" still to make"],
+ [(total-promo)+" : "+promo,"value to promo posts"],[PACKS.length-NOREEL.size+" of "+PACKS.length,"packs ready to post"],
+ [cleared+" of "+reels.length,"reels on cleared music","warn"]
+].map(s=>`<div class="stat ${s[2]||""}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+document.getElementById("legend").innerHTML=Object.entries(PIL).map(([k,c])=>{const n=PACKS.filter(p=>p[3]==k).length+(k=="Interactive"?SINGLES.length:0);return n?`<span><i style="background:${c}"></i>${k} · ${n}</span>`:""}).join("")+`<span><i style="background:#0a66c2"></i>LinkedIn post</span>`;
+
+// grid: Mon 21 Dec 2026 to Sun 31 Jan 2027
+const grid=document.getElementById("grid"), start=Date.UTC(2026,11,21);
+for(let i=0;i<42;i++){
+  const dt=new Date(start+i*864e5), iso=dt.toISOString().slice(0,10), x=byDate[iso], out=iso<"2026-12-25";
+  if(i%7==0){const a=new Date(Math.max(dt,Date.UTC(2026,11,25)));grid.append(el("div","wk mono","WEEK OF "+a.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()))}
+  const head=`<div class="dn"><b>${dt.getUTCDate()}</b><span class="mono">${dt.toLocaleDateString("en-GB",{weekday:"short",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()}</span></div>`;
+  if(!x){grid.append(el("div","day "+(out?"out":"empty"),head));continue}
+  const b=el("button","day"+(iso=="2027-01-01"?" launch":""));b.type="button";b.dataset.d=iso;
+  let h=head, kinds=[];
+  if(x.pack){const p=x.pack,k=p[1];kinds.push("ig");
+    const mid=NOREEL.has(k)?slides(k,"c")[1]:`<img src="m/${k}-p.jpg" alt="" loading="lazy">`;
+    h+=`<div class="thumbs">${slides(k,"c")[0]}${mid}${slides(k,"e")[0]}</div>
+    <div class="t"><span class="dot" style="background:${PIL[p[3]]}"></span>${esc(p[2])}</div>`;
+    if(p[10]&&p[10][0]!="ok")b.dataset.block=1}
+  if(x.single){kinds.push("ig");h+=`<div class="thumbs one">${single(x.single[1])}</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>${esc(x.single[2])}</div>`}
+  if(x.extra){const e=x.extra;kinds.push("ig");h+=`<div class="thumbs one"><img src="m/${e[1]}-p.jpg" alt="" loading="lazy"></div><div class="t"><span class="dot" style="background:${PIL[e[3]]||"#b2543a"}"></span>${esc(e[2])}</div>`}
+  if(x.li){kinds.push("li");h+=`<div class="li"><b>LinkedIn</b> · ${esc(x.li[3])}<br>${esc(x.li[4])}</div>`}
+  h+=`<div class="tags">`;
+  if(x.pack){const p=x.pack;h+=`<span class="tag ${p[5]=="Promo"?"promo":""}">${p[5]}</span>`+(p[10]?`<span class="tag ${p[10][0]}">Music ${p[10][0]=="ok"?"cleared":p[10][0]=="no"?"not cleared":"to confirm"}</span>`:`<span class="tag ask">Reel to make</span>`)}
+  if(x.single)h+=`<span class="tag">${x.single[3]}</span>`;
+  if(x.extra)h+=`<span class="tag promo">Promo</span><span class="tag">Extra reel</span>`;
+  if(x.li&&!x.pack)h+=`<span class="tag ${x.li[2]=="Promo"?"promo":""}">${x.li[2]}</span><span class="tag ${x.li[5]?"ok":"ask"}">${x.li[5]?"Film ready":"To make"}</span>`;
+  b.innerHTML=h+"</div>";b.dataset.k=kinds.join(" ");b.addEventListener("click",()=>openDay(iso));grid.append(b);
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(o=>o.setAttribute("aria-pressed",o==c));
+  const f=c.dataset.f;document.querySelectorAll("button.day").forEach(b=>b.classList.toggle("hide",!(f=="all"||(f=="block"?b.dataset.block:b.dataset.k.includes(f)))));
+}));
+
+const dlg=document.getElementById("dlg"), sheet=document.getElementById("sheet");
+const vid=k=>`<video class="${LAND.has(k)?"land":""}" controls playsinline preload="none" poster="m/${k}-p.jpg" src="m/${k}.mp4"></video>`;
+const ST={"Reserve":"ok","Hold":"ask","Fix first":"no"};
+document.getElementById("shelf").innerHTML=SHELF.map((s,i)=>`<button type="button" class="day" data-s="${i}"><div class="thumbs one"><img src="m/${s[0]}-p.jpg" alt="" loading="lazy"></div><div class="t">${esc(s[1])}</div><div class="li" style="border-color:var(--line)">${s[2]}</div><div class="tags"><span class="tag ${ST[s[3]]}">${s[3]}</span></div></button>`).join("");
+document.querySelectorAll("#shelf button").forEach(b=>b.addEventListener("click",()=>{const s=SHELF[b.dataset.s];sheet.innerHTML=`<div class="sh"><div><div class="mono">NOT ON THE CALENDAR · ${s[3].toUpperCase()}</div><h2 id="dt">${esc(s[1])}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div><div class="cols" style="margin-top:14px;${LAND.has(s[0])?"grid-template-columns:1fr":""}"><div style="max-width:${LAND.has(s[0])?640:260}px">${vid(s[0])}</div><div><div class="note ${ST[s[3]]}"><small class="mono">${s[3].toUpperCase()}</small><br>${s[4]}</div><p class="mono" style="color:var(--mute)">${s[2].toUpperCase()}</p></div></div>`;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal()}));
+const sprintTile=i=>sp("m/sprint.jpg",18,i-1,ST18[i-1]);
+const TIMES=["8:00 am","12:30 pm","9:00 pm"];
+document.getElementById("sprint").innerHTML=SPRINT.map((s,i)=>{const dt=new Date(s[0]+"T00:00:00Z");return `<button type="button" class="day" data-i="${i}"><div class="dn"><b>${dt.getUTCDate()}</b><span class="mono">${dt.toLocaleDateString("en-GB",{weekday:"short",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()}</span></div><div class="thumbs">${s[1].map(sprintTile).join("")}</div><div class="t"><span class="dot" style="background:${PIL.Interactive}"></span>3 humour posts</div>${s[2]?`<div class="thumbs one" style="margin-top:6px"><img src="m/${s[2]}-p.jpg" alt="" loading="lazy"></div><div class="t"><span class="dot" style="background:${PIL["Workplace experiences"]}"></span>${esc(s[3])}</div>`:""}<div class="tags"><span class="tag">Value</span>${s[2]?`<span class="tag ask">Reel: music to check</span>`:""}</div></button>`}).join("");
+document.querySelectorAll("#sprint button").forEach(b=>b.addEventListener("click",()=>{const s=SPRINT[b.dataset.i];
+  let h=`<div class="sh"><div><div class="mono">${fmt(s[0]).toUpperCase()} · FOLLOWER SPRINT</div><h2 id="dt">${s[2]?"3 humour posts and a reel":"3 humour posts"}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>
+  <div class="meta"><div><small>Platform</small>Instagram</div><div><small>Pillar</small><span class="dot" style="background:${PIL.Interactive}"></span>Interactive and workplace experiences</div><div><small>Value or promo</small>Value</div><div><small>Call to action</small>None. A question in the caption.</div></div>`;
+  s[1].forEach((n,j)=>{h+=`<div class="post"><h3>${TIMES[j]} · Post ${pad(n)}</h3><p>${esc(ST18[n-1])}</p><div class="scr big">${sprintTile(n)}</div></div>`});
+  if(s[2])h+=`<div class="post"><h3>7:00 pm · Reel</h3><p>${esc(s[3])}</p><div class="cols"><div>${vid(s[2])}</div><div><p style="font-weight:400">${esc(s[4])}</p><div class="note ask"><small class="mono">MUSIC</small><br>Not checked yet: the track of this pilot is not recorded.</div></div></div></div>`;
+  sheet.innerHTML=h;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal();sheet.scrollTop=0}));
+const scr=(arr)=>`<div class="scr" tabindex="0">${arr.join("")}</div>`;
+function openDay(iso){
+  const x=byDate[iso];let h=`<div class="sh"><div><div class="mono">${fmt(iso).toUpperCase()}</div><h2 id="dt">${esc(x.pack?x.pack[2]:x.single?x.single[2]:x.extra?x.extra[2]:x.li[4])}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>`;
+  if(x.pack){const p=x.pack,k=p[1],promo=p[5]=="Promo";
+    h+=`<div class="meta"><div><small>Platform</small>Instagram · 3 posts</div><div><small>Pillar</small><span class="dot" style="background:${PIL[p[3]]}"></span>${p[3]}</div><div><small>Employers pillar</small>${p[4]}</div><div><small>Value or promo</small>${p[5]}</div><div><small>Call to action</small>${promo?"Request early access · rojak.io":"Request early access, last slide only"}</div></div>
+    <div class="cols"><div><h3>Post 2 · Reel</h3>${NOREEL.has(k)?`<div class="noreel">Reel still to make</div>`:`<video controls playsinline preload="none" poster="m/${k}-p.jpg" src="m/${k}.mp4"></video><p style="margin:8px 0 0;font-weight:700">${esc(p[7])}</p>`}
+    ${p[10]?`<div class="note ${p[10][0]}"><small class="mono">MUSIC</small><br><b>${esc(p[9])}</b><br>${p[10][1]}</div>`:""}${p[11]?`<div class="note ok"><small class="mono">NOTE</small><br>${esc(p[11])}</div>`:""}</div>
+    <div style="min-width:0"><div class="post"><h3>Post 1 · Candidates carousel</h3><p>${esc(p[6])}</p>${scr(slides(k,"c"))}</div>
+    <div class="post"><h3>Post 3 · Employers carousel</h3><p>${esc(p[8])}</p>${scr(slides(k,"e"))}</div></div></div>`}
+  if(x.single){const s=x.single;h+=`<div class="meta"><div><small>Platform</small>Instagram · single post</div><div><small>Pillar</small><span class="dot" style="background:${PIL.Interactive}"></span>Interactive · ${s[3]}</div><div><small>Value or promo</small>Value</div><div><small>Call to action</small>None. A question in the caption.</div></div><div class="scr big">${single(s[1])}</div>`}
+  if(x.extra){const e=x.extra;h+=`<div class="meta"><div><small>Platform</small>Instagram · extra reel</div><div><small>Pillar</small><span class="dot" style="background:${PIL[e[3]]||"#b2543a"}"></span>${e[3]}</div><div><small>For</small>${e[4]}</div><div><small>Value or promo</small>Promo</div><div><small>Call to action</small>Request early access, in the caption</div></div><div class="cols"><div>${vid(e[1])}</div><div><div class="post"><h3>What it says</h3><p>${esc(e[5])}</p></div>${e[6]?`<div class="note"><small class="mono">NOTE</small><br>${esc(e[6])}</div>`:""}<div class="note"><small class="mono">MUSIC AND PICTURES</small><br>${e[7]||"Not audited yet. From the Launch Ready folder, Match cut series."}</div></div></div>`}
+  if(x.li){const l=x.li;h+=`<div class="post" style="margin-top:16px"><h3>LinkedIn · ${esc(l[3])}</h3><p>${esc(l[4])}</p>${l[5]?`<div style="max-width:${LAND.has(l[5])?560:260}px;margin-bottom:10px">${vid(l[5])}</div><p style="font-weight:400">${esc(l[6])}</p>`:""}<div class="meta"><div><small>Pillar</small>${l[1]}</div><div><small>Value or promo</small>${l[2]}</div><div><small>Call to action</small>${l[2]=="Promo"?"Request early access · rojak.io":"None"}</div><div><small>Status</small>${l[5]?"Film ready, caption to write":"To make"}</div></div></div>`}
+  sheet.innerHTML=h;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal();sheet.scrollTop=0;
+}
+dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
+dlg.addEventListener("close",()=>{sheet.innerHTML=""});
+</script>
+</body>
+</html>
