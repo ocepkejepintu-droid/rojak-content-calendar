@@ -151,7 +151,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px;max-width:75ch}
 <footer>
   Every call to action is Request early access at rojak.io. Value posts carry it on the last slide only; promo posts lead with it.
   Reels here are small preview copies. Music status comes from the clearance audit of 16 Dec 2026: tracks were identified from the build code, not by listening.
-  The Saturday carousels and the Sunday extra reels are proposed slots on top of the nine pack posts a week. The sprint row gives each day a pilot reel, a head reel and a carousel in the pilot’s look.
+  The Saturday carousels and the Sunday extra reels are proposed slots on top of the nine pack posts a week. From 18 Dec each pack is spread over a week so the feed does not repeat a topic: the reel first, its candidates carousel 3 days later, its employers carousel 6 days later. The sprint row gives each day a pilot reel, a head reel and a carousel in the pilot’s look.
 </footer>
 </div>
 <dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
@@ -239,6 +239,8 @@ const single=i=>sp("m/singles.jpg",8,i-1,"Post "+i), car=c=>Array.from({length:c
 const byDate={};
 const get=d=>byDate[d]||(byDate[d]={});
 PACKS.forEach(p=>get(p[0]).pack=p); EXTRA.push(...EXTRA2); EXTRA.forEach(e=>get(e[0]).extra=e); SINGLES.forEach(s=>get(s[0]).single=s); LI.forEach(l=>get(l[0]).li=l);
+const add=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10), short=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+PACKS.forEach(p=>{get(add(p[0],3)).cc=p;get(add(p[0],6)).ce=p});
 const fmt=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 
 // summary line
@@ -258,15 +260,15 @@ function events(iso){
     out.sort((a,b)=>tm(a[0])-tm(b[0]));return out}
   const x=byDate[iso];if(!x)return out;
   if(x.pack){const p=x.pack,k=p[1],c=PIL[p[3]];
-    out.push(["Carousel · candidates",p[6],c,slides(k,"c")[0],"ig"]);
-    out.push(["Reel",NOREEL.has(k)?p[2]+" (to make)":p[7]||p[2],c,NOREEL.has(k)?`<div></div>`:img(k),"ig"]);
-    out.push(["Carousel · employers",p[8],c,slides(k,"e")[0],"ig"])}
+    out.push(["Reel",NOREEL.has(k)?p[2]+" (to make)":p[7]||p[2],c,NOREEL.has(k)?`<div></div>`:img(k),"ig"])}
+  if(x.cc){const p=x.cc;out.push(["Carousel · candidates",p[6],PIL[p[3]],slides(p[1],"c")[0],"ig"])}
+  if(x.ce){const p=x.ce;out.push(["Carousel · employers",p[8],PIL[p[3]],slides(p[1],"e")[0],"ig"])}
   if(x.single){const s=x.single;out.push([s[4]?"Carousel · "+s[3]:s[3],s[2],PIL.Interactive,s[4]?car(s[4])[0]:single(s[1]),"ig"])}
   if(x.extra){const e=x.extra;out.push(["Reel",e[2],PIL[e[3]]||"#b2543a",img(e[1]),"ig"])}
   if(x.li){const l=x.li;out.push(["LinkedIn · "+l[3],l[4],"#0a66c2",l[5]?img(l[5]):IN,"li"])}
   return out}
 const tm=t=>{const m=/(\d+):(\d+) (am|pm)/.exec(t);return m?(m[1]%12+(m[3]=="pm"?12:0))*60+ +m[2]:13*60};
-const MONTHS=[[2026,11],[2027,0]], todayIso=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+const MONTHS=[[2026,11],[2027,0],[2027,1]], todayIso=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
 let mi=todayIso>="2027-01"?1:0;
 const month=document.getElementById("month");
 function render(){
@@ -306,13 +308,13 @@ function openSprint(i){const s=SPRINT[i],o=SPX[s[0]]||{};
   sheet.innerHTML=h;document.getElementById("cx").onclick=()=>dlg.close();dlg.showModal();sheet.scrollTop=0}
 const scr=(arr)=>`<div class="scr" tabindex="0">${arr.join("")}</div>`;
 function openDay(iso){
-  const x=byDate[iso];let h=`<div class="sh"><div><div class="mono">${fmt(iso).toUpperCase()}</div><h2 id="dt">${esc(x.pack?x.pack[2]:x.single?x.single[2]:x.extra?x.extra[2]:x.li[4])}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>`;
+  const x=byDate[iso];let h=`<div class="sh"><div><div class="mono">${fmt(iso).toUpperCase()}</div><h2 id="dt">${esc(x.pack?x.pack[2]:x.single?x.single[2]:x.extra?x.extra[2]:x.cc?x.cc[2]:x.ce?x.ce[2]:x.li[4])}</h2></div><button class="x" type="button" aria-label="Close" id="cx">×</button></div>`;
   if(x.pack){const p=x.pack,k=p[1],promo=p[5]=="Promo";
-    h+=`<div class="meta"><div><small>Platform</small>Instagram · 3 posts</div><div><small>Pillar</small><span class="dot" style="background:${PIL[p[3]]}"></span>${p[3]}</div><div><small>Employers pillar</small>${p[4]}</div><div><small>Value or promo</small>${p[5]}</div><div><small>Call to action</small>${promo?"Request early access · rojak.io":"Request early access, last slide only"}</div></div>
-    <div class="cols"><div><h3>Post 2 · Reel</h3>${NOREEL.has(k)?`<div class="noreel">Reel still to make</div>`:`<video controls playsinline preload="none" poster="m/${k}-p.jpg" src="m/${k}.mp4"></video><p style="margin:8px 0 0;font-weight:700">${esc(p[7])}</p>`}
+    h+=`<div class="meta"><div><small>Platform</small>Instagram · reel</div><div><small>Pillar</small><span class="dot" style="background:${PIL[p[3]]}"></span>${p[3]}</div><div><small>Employers pillar</small>${p[4]}</div><div><small>Value or promo</small>${p[5]}</div><div><small>Call to action</small>${promo?"Request early access · rojak.io":"Request early access, last slide only"}</div></div>
+    <div class="cols"><div><h3>Reel</h3>${NOREEL.has(k)?`<div class="noreel">Reel still to make</div>`:`<video controls playsinline preload="none" poster="m/${k}-p.jpg" src="m/${k}.mp4"></video><p style="margin:8px 0 0;font-weight:700">${esc(p[7])}</p>`}
     ${p[10]?`<div class="note ${p[10][0]}"><small class="mono">MUSIC</small><br><b>${esc(p[9])}</b><br>${p[10][1]}</div>`:""}${p[11]?`<div class="note ok"><small class="mono">NOTE</small><br>${esc(p[11])}</div>`:""}</div>
-    <div style="min-width:0"><div class="post"><h3>Post 1 · Candidates carousel</h3><p>${esc(p[6])}</p>${scr(slides(k,"c"))}</div>
-    <div class="post"><h3>Post 3 · Employers carousel</h3><p>${esc(p[8])}</p>${scr(slides(k,"e"))}</div></div></div>`}
+    <div style="min-width:0"><div class="note"><small class="mono">SPACED OUT</small><br>This topic is spread over a week so the feed does not repeat: the candidates carousel goes out on ${short(add(p[0],3))} and the employers carousel on ${short(add(p[0],6))}.</div></div></div>`}
+  [["cc","Candidates carousel",6,"c"],["ce","Employers carousel",8,"e"]].forEach(([f,lab,ix,side])=>{if(x[f]){const p=x[f];h+=`<div class="post" style="margin-top:16px"><h3>${lab} · ${esc(p[2])}</h3><p>${esc(p[ix])}</p>${scr(slides(p[1],side))}<p class="mono" style="color:var(--mute);margin-top:8px"><span class="dot" style="background:${PIL[p[3]]}"></span>${p[3].toUpperCase()} · REEL WENT OUT ${short(p[0]).toUpperCase()}</p></div>`}});
   if(x.single){const s=x.single;h+=`<div class="meta"><div><small>Platform</small>Instagram · ${s[4]?`carousel, ${s[4][1]} slides`:"single post"}</div><div><small>Pillar</small><span class="dot" style="background:${PIL.Interactive}"></span>Interactive · ${s[3]}</div><div><small>Value or promo</small>Value</div><div><small>Call to action</small>None. A question in the caption.</div></div>${s[4]?`<div class="scr" tabindex="0">${car(s[4]).join("")}</div><div class="post"><h3>What it says</h3><p>${esc(s[4][2])}</p></div><div class="note"><small class="mono">NOTE</small><br>${esc(s[4][3]||"Replaces the single head card. Approved as the model for the other Saturdays.")}</div>`:`<div class="scr big">${single(s[1])}</div>`}`}
   if(x.extra){const e=x.extra;h+=`<div class="meta"><div><small>Platform</small>Instagram · extra reel</div><div><small>Pillar</small><span class="dot" style="background:${PIL[e[3]]||"#b2543a"}"></span>${e[3]}</div><div><small>For</small>${e[4]}</div><div><small>Value or promo</small>${XV[e[1]]?"Value":"Promo"}</div><div><small>Call to action</small>${XV[e[1]]||"Request early access, in the caption"}</div></div><div class="cols"><div>${vid(e[1])}</div><div><div class="post"><h3>What it says</h3><p>${esc(e[5])}</p></div>${e[6]?`<div class="note"><small class="mono">NOTE</small><br>${esc(e[6])}</div>`:""}<div class="note"><small class="mono">MUSIC AND PICTURES</small><br>${e[7]||"Not audited yet. From the Launch Ready folder, Match cut series."}</div></div></div>`}
   if(x.li){const l=x.li;h+=`<div class="post" style="margin-top:16px"><h3>LinkedIn · ${esc(l[3])}</h3><p>${esc(l[4])}</p>${l[5]?`<div style="max-width:${LAND.has(l[5])?560:260}px;margin-bottom:10px">${vid(l[5])}</div><p style="font-weight:400">${esc(l[6])}</p>`:""}<div class="meta"><div><small>Pillar</small>${l[1]}</div><div><small>Value or promo</small>${l[2]}</div><div><small>Call to action</small>${l[2]=="Promo"?"Request early access · rojak.io":"None"}</div><div><small>Status</small>${l[5]?"Film ready, caption to write":"To make"}</div></div></div>`}
